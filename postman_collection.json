@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "LearnLink",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Register",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:5000/api/users/register",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Farida\",\n  \"email\": \"fayyad547@gmail.com\",\n  \"password\": \"123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Login",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:5000/api/users/login",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"fayyad547@gmail.com\",\n  \"password\": \"123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Get Tutors",
+      "request": { "method": "GET", "url": "http://localhost:5000/api/tutors" }
+    },
+    {
+      "name": "4. Create Booking",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:5000/api/bookings",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tutorId\": \"6b076411ed6a54ae7c37a823\",\n  \"studentName\": \"Farida\",\n  \"email\": \"fayyad547@gmail.com\",\n  \"date\": \"2026-11-27\",\n  \"time\": \"10:00\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Get All Bookings",
+      "request": { "method": "GET", "url": "http://localhost:5000/api/bookings" }
+    },
+    {
+      "name": "6. Get One Booking",
+      "request": { "method": "GET", "url": "http://localhost:5000/api/bookings/6b07b93fa93f2089073d562d" }
+    },
+    {
+      "name": "7. Delete Booking",
+      "request": { "method": "DELETE", "url": "http://localhost:5000/api/bookings/6b07b93fa93f2089073d562d" }
+    }
+  ]
+} 
