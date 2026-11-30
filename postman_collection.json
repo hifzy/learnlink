@@ -1,60 +1,55 @@
-{
-  "info": {
-    "name": "LearnLink",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-  },
-  "item": [
-    {
-      "name": "1. Register",
-      "request": {
-        "method": "POST",
-        "url": "http://localhost:5000/api/users/register",
-        "header": [{"key": "Content-Type", "value": "application/json"}],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"Farida\",\n  \"email\": \"fayyad547@gmail.com\",\n  \"password\": \"123456\"\n}"
-        }
-      }
-    },
-    {
-      "name": "2. Login",
-      "request": {
-        "method": "POST",
-        "url": "http://localhost:5000/api/users/login",
-        "header": [{"key": "Content-Type", "value": "application/json"}],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"email\": \"fayyad547@gmail.com\",\n  \"password\": \"123456\"\n}"
-        }
-      }
-    },
-    {
-      "name": "3. Get Tutors",
-      "request": { "method": "GET", "url": "http://localhost:5000/api/tutors" }
-    },
-    {
-      "name": "4. Create Booking",
-      "request": {
-        "method": "POST",
-        "url": "http://localhost:5000/api/bookings",
-        "header": [{"key": "Content-Type", "value": "application/json"}],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"tutorId\": \"6b076411ed6a54ae7c37a823\",\n  \"studentName\": \"Farida\",\n  \"email\": \"fayyad547@gmail.com\",\n  \"date\": \"2026-11-27\",\n  \"time\": \"10:00\"\n}"
-        }
-      }
-    },
-    {
-      "name": "5. Get All Bookings",
-      "request": { "method": "GET", "url": "http://localhost:5000/api/bookings" }
-    },
-    {
-      "name": "6. Get One Booking",
-      "request": { "method": "GET", "url": "http://localhost:5000/api/bookings/6b07b93fa93f2089073d562d" }
-    },
-    {
-      "name": "7. Delete Booking",
-      "request": { "method": "DELETE", "url": "http://localhost:5000/api/bookings/6b07b93fa93f2089073d562d" }
-    }
-  ]
-} 
+ENDPOINTS TESTING CHECKLIST (All Tested and Passed)
+
+Base URL: http://localhost:5000
+
+1	Check server	GET	http://localhost:5000/	(200) Learnlink server is working!
+
+2	Register student:	POST	/api/users/register	(201) User created	
+(Save the email and password for the login tests).
+
+3	Register duplicate email:	POST	/api/users/register	(400) User already exists with this email	
+note: Use the same email registered in Test 2.
+
+4	Login successfully:	POST	/api/users/login	(200) Login successful	
+note: Use the email and password from Test 2.
+
+5	Login with wrong password:	POST	/api/users/login	400 Bad Request
+	Use the registered email but an incorrect password.
+
+6	Login with nonexistent email:	POST	/api/users/login (400) User not found	
+Use an email that was never registered.
+
+7	Get all tutors:	GET	/api/tutors	(200) Tutors successfully created	
+note: Copy a real tutor's _id from the response. Use it in Test 8.
+
+8	Create valid booking:	POST	/api/bookings	(201) Booked	
+Use the tutor ID from Test 7. Copy the new booking _id for Tests 11, 12 and 14.
+
+9	Booking with invalid tutor ID:	POST	/api/bookings	(404) tutor Not Found	
+Use a fake but valid MongoDB ID. Confirm no booking is created.
+
+10	Booking with past date:	POST	/api/bookings	(400) Please select a future date	
+Use a real tutor ID from Test 7 but a past date.
+
+11	Get all bookings	GET	/api/bookings	(200) listed all bookings	
+Find the booking created in Test 8. Copy its _id if you haven't already.
+
+12	Get booking by ID:	GET	/api/bookings/:id	(200) listed only one booking	
+Paste the booking ID obtained from Test 8 or Test 11.
+
+13	Get nonexistent booking	GET	/api/bookings/:id	(404) Booking Not Found	
+Use a fake but valid MongoDB ID.
+
+14	Delete existing booking:	DELETE	/api/bookings/:id	(200) Booking deleted!	
+Use the booking ID created in Test 8. This will delete that test booking.
+
+
+16	Test booking confirmation email:	POST	/api/bookings	(201) created: Email sent! 
+ID 01a227e2-fc20-7b46-865c-70baeac775ddCreated	
+Use a real tutor ID and your real email. Check inbox, spam and VS Code terminal.
+email used: tester's registered email
+
+
+
+
+

@@ -5,7 +5,7 @@ import mongoose from "mongoose";
 import { Resend } from "resend";
 const resend = new Resend(process.env.RESEND_API_KEY);
 const app = express();
-
+import { isFutureDate } from "./utils/validateDate.js";
 mongoose.connect(process.env.MONGO_URI);
 const tutorsSchema = new mongoose.Schema({
   name: String,
@@ -59,9 +59,8 @@ app.post("/api/bookings", async (req, res) => {
   }
 
   // No past booking
-  const today = new Date().toISOString().split("T")[0];
-  if (date < today) {
-    return res.status(400).json({ message: "cannot book a past date" });
+  if (!isFutureDate(date)) {
+    return res.status(400).json({ message: "Please select a future date" });
   }
 
   //..No double booking
@@ -93,7 +92,7 @@ app.post("/api/bookings", async (req, res) => {
       from: "onboarding@resend.dev",
       to: email,
       subject: "Your lesson is booked!",
-      text: `Hello ${studentName}, your booking is confirmed for {date} at ${time}`,
+      text: `Hello ${studentName}, your booking is confirmed for ${date} at ${time}`,
     });
     console.log("RESEND RESULT:", result);
     if (result.error) {
@@ -122,13 +121,13 @@ app.get("/api/bookings/:id", async (req, res) => {
   res.json(oneBooking);
 });
 
-//... DELETE  /api/bookings/:id--- Cancel a booking---
+//... DELETE  /api/bookings/:id--- Delete a booking---
 app.delete("/api/bookings/:id", async (req, res) => {
   const deleted = await Booking.findByIdAndDelete(req.params.id);
   if (!deleted) {
-    return res.status(404).json({ message: "Booking not found" });
+    return res.status(404).json({ message: "Booking deleted!" });
   }
-  res.json({ message: "Booking cancelled" });
+  res.json({ message: "Booking deleted!" });
 });
 
 //... POST--- Create new user
